@@ -1,0 +1,219 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@455&display=swap');
+
+@theme {
+  --color-cyber-navy: #020617;
+  --color-cyber-slate: #0b1329;
+  --color-cyber-blue: #0ea5e9;
+  --color-cyber-teal: #14b8a6;
+  --color-cyber-white: #ffffff;
+  --color-cyber-glow: rgba(14, 165, 233, 0.15);
+}
+
+@layer base {
+  body {
+    font-family: 'Outfit', sans-serif;
+    @apply bg-slate-950 text-slate-100 min-h-screen overflow-x-hidden;
+    background-image: radial-gradient(circle at 10% 20%, rgba(2, 6, 23, 0.98) 0%, rgba(11, 19, 41, 0.95) 90%);
+  }
+}
+
+/* Dynamic full-screen hue shifting background */
+@keyframes hue-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-hue-shift {
+  background: linear-gradient(135deg, #0a0e1a 0%, #1e112d 35%, #2d1b3d 70%, #4a2545 100%);
+  background-size: 400% 400%;
+  animation: hue-shift 25s ease infinite;
+}
+
+/* Premium Cybersecurity Glassmorphism */
+.glass-panel {
+  background: rgba(11, 19, 41, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.45);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-panel:hover {
+  border-color: rgba(224, 169, 109, 0.25); /* Elegant rose gold hover glow */
+  box-shadow: 0 15px 45px 0 rgba(224, 169, 109, 0.08);
+}
+
+/* Glowing Neon Borders */
+.neon-border {
+  position: relative;
+}
+
+.neon-border::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, #0ea5e9, #14b8a6, #e0a96d);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-sky-400 via-teal-400 to-indigo-400;
+}
+
+/* Biometric Scan Line Animation */
+@keyframes bio-scan {
+  0% { top: 0%; opacity: 0.3; }
+  50% { top: 100%; opacity: 0.8; }
+  100% { top: 0%; opacity: 0.3; }
+}
+
+.scanner-laser {
+  animation: bio-scan 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  box-shadow: 0 0 15px #0ea5e9;
+}
+
+/* Biometric Laser Sweep Loop across background */
+@keyframes scan-sweep {
+  0% { transform: translateY(-200px); opacity: 0; }
+  10% { opacity: 0.7; }
+  90% { opacity: 0.7; }
+  100% { transform: translateY(200px); opacity: 0; }
+}
+
+.animate-bio-scan-loop {
+  animation: scan-sweep 6s ease-in-out infinite;
+}
+
+/* Glowing Shield Pulse Keyframes */
+@keyframes shield-pulse {
+  0% { transform: scale(1); filter: drop-shadow(0 0 5px rgba(224, 169, 109, 0.3)); }
+  50% { transform: scale(1.03); filter: drop-shadow(0 0 15px rgba(224, 169, 109, 0.6)); }
+  100% { transform: scale(1); filter: drop-shadow(0 0 5px rgba(224, 169, 109, 0.3)); }
+}
+
+.glowing-shield {
+  animation: shield-pulse 3s ease-in-out infinite;
+}
+
+/* Floating Bokeh Glowing Orbs */
+@keyframes float-orb {
+  0% { transform: translate(0px, 0px) scale(1); opacity: 0.3; }
+  33% { transform: translate(40px, -60px) scale(1.2); opacity: 0.55; }
+  66% { transform: translate(-30px, 30px) scale(0.9); opacity: 0.4; }
+  100% { transform: translate(0px, 0px) scale(1); opacity: 0.3; }
+}
+
+.animate-floating-orb {
+  animation: float-orb 18s ease-in-out infinite;
+}
+
+/* Loading Skeleton Animation */
+@keyframes skeleton-glow {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton-loader {
+  background: linear-gradient(90deg, rgba(15, 23, 42, 0.6) 25%, rgba(30, 41, 59, 0.8) 50%, rgba(15, 23, 42, 0.6) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-glow 1.5s infinite;
+}
+
+/* Floating Animation for Particle Elements */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.floating-element {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes infinite-loading {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(250%); }
+}
+
+.animate-infinite-loading {
+  animation: infinite-loading 1.6s ease-in-out infinite;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(2, 6, 23, 0.3);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(14, 165, 233, 0.25);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 184, 166, 0.45);
+}
+
+/* Enforce Correct OS Cursor Globally */
+* {
+  cursor: default;
+}
+
+a, button, [role="button"], input[type="button"], input[type="submit"], input[type="reset"], select, label, .cursor-pointer, svg {
+  cursor: pointer;
+}
+
+button *, a * {
+  cursor: inherit;
+}
+
+input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="search"], input[type="tel"], input[type="url"], textarea, [contenteditable="true"] {
+  cursor: text;
+}
+
+/* Premium Light Theme Glassmorphism */
+.light-glass {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 10px 40px 0 rgba(14, 165, 233, 0.04);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.light-glass:hover {
+  border-color: rgba(14, 165, 233, 0.25);
+  box-shadow: 0 15px 45px 0 rgba(14, 165, 233, 0.08);
+}
+
+.text-gradient-light {
+  background: linear-gradient(135deg, #0284c7 0%, #0d9488 50%, #4f46e5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes light-glow {
+  0% { transform: translate(0px, 0px) scale(1); opacity: 0.15; }
+  33% { transform: translate(30px, -40px) scale(1.15); opacity: 0.25; }
+  66% { transform: translate(-20px, 20px) scale(0.9); opacity: 0.2; }
+  100% { transform: translate(0px, 0px) scale(1); opacity: 0.15; }
+}
+
+.animate-light-glow {
+  animation: light-glow 15s ease-in-out infinite;
+}
+
+.light-scanner-laser {
+  animation: bio-scan 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  box-shadow: 0 0 15px rgba(14, 165, 233, 0.6);
+}
+

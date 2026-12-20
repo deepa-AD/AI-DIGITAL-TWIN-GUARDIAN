@@ -1,0 +1,16 @@
+﻿__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+dist/
+.vite/
+.pytest_cache/
+*.log
+logs/
+.env
+.env.*
+*.db
+*.sqlite3
+backend/secure_storage/
+backend/app/weights/
